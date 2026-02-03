@@ -1,0 +1,14 @@
+- name: 'install packages'
+  become: true
+  gather_facts: no
+  hosts: all
+  tasks:
+    - name: Install docker
+      ansible.builtin.package:
+        name: docker
+        state: present
+
+    - name: Install docker compose
+      ansible.builtin.package:
+        name: docker-compose-v2
+        state: present

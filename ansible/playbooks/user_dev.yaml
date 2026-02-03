@@ -1,0 +1,11 @@
+- name: 'run command'
+  become: true
+  gather_facts: no
+  hosts: all
+  tasks:
+    - name: Создание пользователя и добавление его в группы admins,docker
+      ansible.builtin.user:
+        name: alex
+        group: admin
+        create_home: yes
+        groups: developers,docker

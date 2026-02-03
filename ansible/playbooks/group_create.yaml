@@ -1,0 +1,15 @@
+- name: "create groups"
+  become: true
+  gather_facts: no
+  hosts: all
+  tasks:
+  - name: Создание групп admins, developers
+    ansible.builtin.group:
+      name: admins
+      state: present
+      gid: 1001
+    
+    ansible.builtin.group:
+      name: developers
+      state: present
+      gid: 1002
